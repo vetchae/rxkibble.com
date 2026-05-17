@@ -1,0 +1,8 @@
+.next
+node_modules
+.env*
+.DS_Store
+out/
+*.pem
+.vercel
+npm-debug.log*

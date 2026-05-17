@@ -1,0 +1,66 @@
+id,name,nutrition,categ_4
+637,chicken by-product meal,protein,chicken
+648,Veal,protein,beef
+649,beef,protein,beef
+650,Freeze-Dried Beef,protein,beef
+651,Dehydrated Beef,protein,beef
+652,Deboned Beef,protein,beef
+678,beef kidney,protein,beef
+679,Freeze Dried Beef Kidney,protein,beef
+680,beef heart,protein,beef
+681,Freeze Dried Beef Heart,protein,beef
+682,beef lung,protein,beef
+683,Beef Tripe,protein,beef
+684,Beef Spleen,protein,beef
+685,Freeze Dried Beef Spleen,protein,beef
+686,beef stomach,protein,beef
+708,Beef By-Products,protein,beef
+713,Beef Meal,protein,beef
+717,chicken liver,protein,chicken
+718,Freeze-Dried Chicken Liver,protein,chicken
+719,Dried Chicken Liver,protein,chicken
+720,Dried Chicken Liver Meal,protein,chicken
+721,Spray Dried Chicken Liver,protein,chicken
+722,Dehydrated Chicken Liver,protein,chicken
+723,beef liver,protein,beef
+724,Freeze-Dried Beef Liver,protein,beef
+737,Hydrolyzed Chicken Liver,protein,chicken
+738,Chicken Giblets,protein,chicken
+742,Chicken Necks,protein,chicken
+746,Chicken Gizzards,protein,chicken
+747,Chicken Hearts,protein,chicken
+748,Freeze Dried Chicken Heart,protein,chicken
+752,chicken by-products,protein,chicken
+754,Beef Blood,protein,beef
+755,spray dried beef plasma,protein,beef
+765,Beef And Bone Meal,protein,beef
+771,chicken,protein,chicken
+772,Chicken With Ground Bone,protein,chicken
+773,Freeze-Dried Chicken,protein,chicken
+774,dehydrated chicken,protein,chicken
+775,Deboned Chicken,protein,chicken
+776,Dried Chicken,protein,chicken
+791,Hydrolyzed Whole Chicken,protein,chicken
+796,Beef Digest,protein,beef
+802,chicken meal,protein,chicken
+824,dehydrated chicken broth,protein,chicken
+827,dehydrated beef broth,protein,beef
+906,Dried Skimmed Milk,protein,milk
+907,Dried Cultured Skim Milk,protein,milk
+908,Dried Whey,protein,milk
+909,Casein,protein,milk
+910,dried goat milk,protein,milk
+911,Milk,protein,milk
+912,Dried Hydrolyzed Casein,protein,milk
+913,Whey,protein,milk
+914,Dried Whey Protein Concentrate,protein,milk
+915,Dried Cultured Whey,protein,milk
+936,wheat gluten,protein,wheat
+937,Hydrolyzed Wheat Gluten,protein,wheat
+1062,ground wheat,carbohydrate,wheat
+1064,wheat,carbohydrate,wheat
+1065,Cooked Wheat,carbohydrate,wheat
+1067,wheat flour,carbohydrate,wheat
+1068,Wheat Mill Run,carbohydrate,wheat
+1069,Wheat Middlings,carbohydrate,wheat
+1070,Wheat Shorts,carbohydrate,wheat

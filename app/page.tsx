@@ -54,7 +54,7 @@ export default function Home() {
   const [displayColumns, setDisplayColumns] = useState<NutrientKey[]>(defaultColumns)
   const [nutrientFilters, setNutrientFilters] = useState<NutrientFilter[]>([])
   const [filterDraft, setFilterDraft] = useState<NutrientFilter>({ key: 'protein_g', operator: 'min', value: 0 })
-  const [nutrientModal, setNutrientModal] = useState<'filter' | 'display' | null>(null)
+  const [nutrientModal, setNutrientModal] = useState<'filter' | null>(null)
   const [sortKey, setSortKey] = useState<NutrientKey | 'rank'>('rank')
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
   const [expandedId, setExpandedId] = useState<string | null>(null)
@@ -160,10 +160,6 @@ export default function Home() {
     setSelectedDietForms((current) => (current.includes(form) ? current.filter((item) => item !== form) : [...current, form]))
   }
 
-  const toggleDisplayColumn = (key: NutrientKey) => {
-    setDisplayColumns((current) => (current.includes(key) ? current.filter((item) => item !== key) : [...current, key]))
-  }
-
   const sortBy = (key: NutrientKey | 'rank') => {
     if (sortKey === key) {
       setSortDirection((current) => (current === 'desc' ? 'asc' : 'desc'))
@@ -174,14 +170,14 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#eef1f4] text-[#23272f]">
-      <header className="bg-[#3478b8] text-white shadow-sm">
+    <main className="min-h-screen bg-[#fff7ed] text-[#1f2937]">
+      <header className="border-b-4 border-[#b7ef5f] bg-[#12343b] text-white shadow-sm">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-4">
-            <div className="grid h-11 w-11 place-items-center border border-white/50 text-3xl font-light">R</div>
+            <div className="grid h-11 w-11 place-items-center rounded bg-[#ff6b5a] text-3xl font-black text-white shadow-sm">R</div>
             <div className="text-2xl font-semibold tracking-wide">RxKibble Nutrition Guide</div>
           </div>
-          <nav className="hidden items-center gap-12 text-sm font-semibold uppercase tracking-wide text-white/70 md:flex">
+          <nav className="hidden items-center gap-12 text-sm font-semibold uppercase tracking-wide text-[#b7ef5f] md:flex">
             <span>RxKibble Home</span>
             <span>How It Works</span>
             <span>Contact</span>
@@ -191,7 +187,7 @@ export default function Home() {
 
       {step !== 'results' ? (
         <section className="mx-auto max-w-4xl px-6 py-14">
-          <div className="rounded bg-white p-8 shadow-lg">
+          <div className="rounded-lg border-2 border-[#12343b]/10 bg-white p-8 shadow-[0_16px_40px_rgba(18,52,59,0.12)]">
             <Progress step={step} />
 
             {step === 'patient' && (
@@ -332,7 +328,7 @@ export default function Home() {
         </section>
       ) : (
         <section className="mx-auto max-w-7xl px-6 py-8">
-          <div className="rounded bg-white p-7 shadow-md">
+          <div className="rounded-lg border-2 border-[#12343b]/10 bg-white p-7 shadow-[0_14px_34px_rgba(18,52,59,0.10)]">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h1 className="text-3xl font-bold">{selectedConditionLabel}</h1>
@@ -341,7 +337,7 @@ export default function Home() {
                   <span className="font-semibold">chae_tag</span>.
                 </p>
               </div>
-              <button type="button" onClick={resetFlow} className="rounded bg-[#f4bf32] px-5 py-3 font-semibold hover:bg-[#e5ae20]">
+              <button type="button" onClick={resetFlow} className="rounded bg-[#ff6b5a] px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-[#ef5544]">
                 Start Over
               </button>
             </div>
@@ -355,11 +351,11 @@ export default function Home() {
           </div>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[300px_1fr]">
-            <aside className="h-fit rounded bg-white p-6 shadow-md">
+            <aside className="h-fit rounded-lg border-2 border-[#12343b]/10 bg-white p-6 shadow-[0_14px_34px_rgba(18,52,59,0.10)]">
               <div className="flex items-center justify-between">
                 <h2 className="text-3xl font-bold">Filters</h2>
                 <button
-                  className="text-[#2f79bd]"
+                  className="font-semibold text-[#00a6a6]"
                   type="button"
                   onClick={() => {
                     setSelectedManufacturers(manufacturerOptions)
@@ -379,7 +375,7 @@ export default function Home() {
                       type="checkbox"
                       checked={selectedManufacturers.includes(manufacturer)}
                       onChange={() => toggleManufacturer(manufacturer)}
-                      className="h-5 w-5 accent-[#2f79bd]"
+                      className="h-5 w-5 accent-[#ff6b5a]"
                     />
                     {manufacturer}
                   </label>
@@ -390,7 +386,7 @@ export default function Home() {
               <div className="mt-3 space-y-2">
                 {dietFormOptions.map((form) => (
                   <label key={form} className="flex items-center gap-3 text-lg font-semibold">
-                    <input type="checkbox" checked={selectedDietForms.includes(form)} onChange={() => toggleDietForm(form)} className="h-5 w-5 accent-[#2f79bd]" />
+                    <input type="checkbox" checked={selectedDietForms.includes(form)} onChange={() => toggleDietForm(form)} className="h-5 w-5 accent-[#ff6b5a]" />
                     {form}
                   </label>
                 ))}
@@ -401,16 +397,13 @@ export default function Home() {
               <button type="button" className="outline-button" onClick={() => setNutrientModal('filter')}>
                 + Add a Nutritional Filter
               </button>
-              <button type="button" className="outline-button mt-4" onClick={() => setNutrientModal('display')}>
-                + Add Display-only Nutrients
-              </button>
 
               {nutrientFilters.length > 0 && (
                 <div className="mt-5 space-y-2">
                   {nutrientFilters.map((filter, index) => {
                     const nutrient = nutrientOptions.find((option) => option.key === filter.key)
                     return (
-                      <div key={`${filter.key}-${index}`} className="flex items-center justify-between rounded border border-gray-200 px-3 py-2">
+                      <div key={`${filter.key}-${index}`} className="flex items-center justify-between rounded border border-[#b7ef5f] bg-[#f7ffe8] px-3 py-2">
                         <span className="text-sm">
                           {nutrient?.label} {filter.operator === 'min' ? '>=' : '<='} {filter.value}
                         </span>
@@ -428,17 +421,17 @@ export default function Home() {
               )}
             </aside>
 
-            <div className="rounded bg-white p-6 shadow-md">
+            <div className="rounded-lg border-2 border-[#12343b]/10 bg-white p-6 shadow-[0_14px_34px_rgba(18,52,59,0.10)]">
               <div className="mb-5 text-xl text-gray-600">{results.length} Result(s)</div>
-              <div className="mb-4 bg-[#fac637] p-4 text-center">
-                <p className="font-bold">Product values are for comparison support and require clinical judgment.</p>
-                <p className="mt-2 italic text-gray-700">Click a nutrient column to sort the products by that value.</p>
+              <div className="mb-4 rounded bg-[#b7ef5f] p-4 text-center text-[#12343b]">
+                <p className="mx-auto max-w-3xl font-bold">Product values are for comparison support and require clinical judgment.</p>
+                <p className="mx-auto mt-2 max-w-3xl italic text-gray-700">Click a nutrient column to sort the products by that value.</p>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1180px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b-2 border-gray-200 text-xs uppercase tracking-wide text-[#2f79bd]">
+                    <tr className="border-b-2 border-[#12343b]/15 text-xs uppercase tracking-wide text-[#00a6a6]">
                       <th className="w-[28%] px-4 py-3 text-gray-800">Product</th>
                       <th className="px-4 py-3 text-gray-800">Species</th>
                       <th className="px-4 py-3 text-gray-800">Age</th>
@@ -466,9 +459,9 @@ export default function Home() {
                       const allergenMatches = findAllergenMatches(food, allergyIngredients, allergies)
                       return (
                         <Fragment key={food.id}>
-                          <tr className={index % 2 === 0 ? 'bg-gray-100' : 'bg-white'}>
-                            <td className="px-4 py-4 align-top">
-                              <button type="button" onClick={() => setExpandedId(expandedId === food.id ? null : food.id)} className="text-left text-lg font-semibold text-[#2f79bd]">
+                        <tr className={index % 2 === 0 ? 'bg-[#fff2ec]' : 'bg-white'}>
+                          <td className="px-4 py-4 align-top">
+                              <button type="button" onClick={() => setExpandedId(expandedId === food.id ? null : food.id)} className="text-left text-lg font-semibold text-[#00a6a6]">
                                 {food.diet_name}
                               </button>
                               <div className="mt-1 text-sm text-gray-500">{splitTags(food.diet_category).join(', ')}</div>
@@ -488,9 +481,9 @@ export default function Home() {
                             ))}
                           </tr>
                           {expandedId === food.id && (
-                            <tr className={index % 2 === 0 ? 'bg-gray-100' : 'bg-white'}>
+                            <tr className={index % 2 === 0 ? 'bg-[#fff2ec]' : 'bg-white'}>
                               <td colSpan={displayColumns.length + 9} className="px-4 pb-5 text-sm leading-6 text-gray-700">
-                                <div className="rounded border border-gray-200 bg-white p-4">
+                                <div className="rounded border border-[#12343b]/10 bg-white p-4">
                                   <div>
                                     <span className="font-bold">Disease tags:</span> {splitTags(food.chae_tag).map(displayCondition).join(', ')}
                                   </div>
@@ -520,69 +513,53 @@ export default function Home() {
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 py-10">
           <div className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-gray-200 px-8 py-6">
-              <h2 className="text-4xl font-bold">{nutrientModal === 'filter' ? 'Add a Nutritional Filter' : 'Add Display Only Nutrient'}</h2>
+              <h2 className="text-4xl font-bold">Add a Nutritional Filter</h2>
               <button type="button" className="text-4xl font-bold text-gray-500" onClick={() => setNutrientModal(null)}>
                 x
               </button>
             </div>
 
-            {nutrientModal === 'filter' ? (
-              <div className="space-y-5 px-8 py-7">
-                <Field label="Nutrient">
-                  <select
-                    value={filterDraft.key}
-                    onChange={(event) => setFilterDraft((current) => ({ ...current, key: event.target.value as NutrientKey }))}
-                    className="input"
-                  >
-                    {nutrientOptions.map((option) => (
-                      <option key={option.key} value={option.key}>
-                        {option.label}
-                      </option>
-                    ))}
+            <div className="space-y-5 px-8 py-7">
+              <Field label="Nutrient">
+                <select
+                  value={filterDraft.key}
+                  onChange={(event) => setFilterDraft((current) => ({ ...current, key: event.target.value as NutrientKey }))}
+                  className="input"
+                >
+                  {nutrientOptions.map((option) => (
+                    <option key={option.key} value={option.key}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <div className="grid gap-5 md:grid-cols-2">
+                <Field label="Rule">
+                  <select value={filterDraft.operator} onChange={(event) => setFilterDraft((current) => ({ ...current, operator: event.target.value as 'min' | 'max' }))} className="input">
+                    <option value="min">At least</option>
+                    <option value="max">At most</option>
                   </select>
                 </Field>
-                <div className="grid gap-5 md:grid-cols-2">
-                  <Field label="Rule">
-                    <select value={filterDraft.operator} onChange={(event) => setFilterDraft((current) => ({ ...current, operator: event.target.value as 'min' | 'max' }))} className="input">
-                      <option value="min">At least</option>
-                      <option value="max">At most</option>
-                    </select>
-                  </Field>
-                  <Field label={`Value${selectedNutrient ? ` (${selectedNutrient.unit})` : ''}`}>
-                    <input type="number" value={filterDraft.value} onChange={(event) => setFilterDraft((current) => ({ ...current, value: Number(event.target.value) }))} className="input" />
-                  </Field>
-                </div>
+                <Field label={`Value${selectedNutrient ? ` (${selectedNutrient.unit})` : ''}`}>
+                  <input type="number" value={filterDraft.value} onChange={(event) => setFilterDraft((current) => ({ ...current, value: Number(event.target.value) }))} className="input" />
+                </Field>
               </div>
-            ) : (
-              <div className="px-8 py-7">
-                <p className="mb-5 text-xl italic text-gray-600">Use these to see nutrient values for comparison without using them as filters.</p>
-                <div className="grid gap-3 md:grid-cols-2">
-                  {nutrientOptions.map((option) => (
-                    <label key={option.key} className="flex items-center gap-3 text-lg font-semibold">
-                      <input type="checkbox" checked={displayColumns.includes(option.key)} onChange={() => toggleDisplayColumn(option.key)} className="h-5 w-5 accent-[#2f79bd]" />
-                      {option.label}
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
+            </div>
 
             <div className="flex justify-end gap-3 border-t border-gray-200 px-8 py-5">
               <button type="button" className="rounded bg-gray-500 px-5 py-3 text-lg font-semibold text-white" onClick={() => setNutrientModal(null)}>
                 Close
               </button>
-              {nutrientModal === 'filter' && (
-                <button
-                  type="button"
-                  className="rounded bg-[#2f79bd] px-5 py-3 text-lg font-semibold text-white"
-                  onClick={() => {
-                    setNutrientFilters((current) => [...current, filterDraft])
-                    setNutrientModal(null)
-                  }}
-                >
-                  Add
-                </button>
-              )}
+              <button
+                type="button"
+                className="rounded bg-[#ff6b5a] px-5 py-3 text-lg font-semibold text-white"
+                onClick={() => {
+                  setNutrientFilters((current) => [...current, filterDraft])
+                  setNutrientModal(null)
+                }}
+              >
+                Add
+              </button>
             </div>
           </div>
         </div>
@@ -621,7 +598,7 @@ function FlowPanel({
         ) : (
           <span />
         )}
-        <button type="button" disabled={actionDisabled} onClick={onAction} className="rounded bg-[#2f79bd] px-6 py-3 font-semibold text-white hover:bg-[#24639e] disabled:opacity-50">
+        <button type="button" disabled={actionDisabled} onClick={onAction} className="rounded bg-[#ff6b5a] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#ef5544] disabled:opacity-50">
           {actionLabel}
         </button>
       </div>
@@ -641,7 +618,7 @@ function Progress({ step }: { step: FlowStep }) {
   return (
     <div className="mb-8 grid grid-cols-4 gap-2">
       {steps.map((item, index) => (
-        <div key={item.key} className={`h-2 rounded ${index <= activeIndex ? 'bg-[#3478b8]' : 'bg-gray-200'}`} aria-label={item.label} />
+        <div key={item.key} className={`h-2 rounded ${index <= activeIndex ? 'bg-[#ff6b5a]' : 'bg-[#d7f7b0]'}`} aria-label={item.label} />
       ))}
     </div>
   )
@@ -662,7 +639,7 @@ function ChoiceButton({ selected, onClick, children }: { selected: boolean; onCl
       type="button"
       onClick={onClick}
       className={`min-h-14 rounded border px-4 py-3 text-lg font-semibold transition ${
-        selected ? 'border-[#2f79bd] bg-[#2f79bd] text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-[#2f79bd]'
+        selected ? 'border-[#ff6b5a] bg-[#ff6b5a] text-white shadow-sm' : 'border-[#12343b]/20 bg-white text-gray-800 hover:border-[#00a6a6] hover:bg-[#e9fbf8]'
       }`}
     >
       {children}
@@ -683,7 +660,7 @@ function SortableHeader({
 }) {
   return (
     <th className="px-4 py-3">
-      <button type="button" onClick={onClick} className="text-left font-bold text-[#2f79bd]">
+      <button type="button" onClick={onClick} className="text-left font-bold text-[#00a6a6]">
         {children}
         <span className="ml-1 text-gray-400">{active ? (direction === 'desc' ? 'v' : '^') : ''}</span>
       </button>
@@ -692,7 +669,7 @@ function SortableHeader({
 }
 
 function Chip({ children }: { children: ReactNode }) {
-  return <span className="rounded bg-[#e8f1fa] px-3 py-1 font-semibold text-[#2f5f8c]">{children}</span>
+  return <span className="rounded-full bg-[#d7f7b0] px-3 py-1 font-semibold text-[#12343b]">{children}</span>
 }
 
 function yesNo(value: string) {
